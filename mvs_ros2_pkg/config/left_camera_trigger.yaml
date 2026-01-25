@@ -1,0 +1,43 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters
+#--------------------------------------------------------------------------------------------
+SerialNumber: "D85387609" 
+TopicName: "left_camera/image_raw"
+FrameId: "left_camera"
+
+TriggerEnable: 1 # 0 stands for Off, 1 stands for On
+
+ExposureAutoMode: 0 # 0 stands for Off, 1 stands for Once, 2 stands for Continues
+ExposureTime: 15000 # us
+
+# ExposureAutoMode: 2
+# AutoExposureTimeLower: 100
+# AutoExposureTimeUpper: 20000
+
+image_scale: 1 # 1 0.5
+GainAuto: 2 # Gain Auto, 0 stands for Off, 1 stands for Once, 2 stands for Continues
+Gain: 8 # min: 0   max: 17.0166
+Gamma: 0.7  # min: 0   max: 17.0166
+GammaSelector: 1 # 0 stands for user, 1 stands for sRGB
+# GammaEnable: 1
+
+PixelFormat: 3 # 0: RGB8, 1: BayerRG8, 2: BayerRG12Packed, 3: BayerGB12Packed, 4: BayerGB8
+
+
+#------------------------------------------
+# Camera intrinsic calibration
+#------------------------------------------
+Width: 1920
+Height: 1200
+
+D: [ -0.2401196655926208, 0.18312127186073654, 0.001084317505778492, 0.0011890535989034555, 0.0 ]
+
+K: [ 1381.3394370761855, 0.0, 988.0183808696635, 0.0, 1384.7704870501925, 612.9109862520847, 0.0, 0.0, 1.0 ]
+
+R: [ 1.0, 0.0, 0.0,
+     0.0, 1.0, 0.0,
+     0.0, 0.0, 1.0 ]
+
+P: [ 1277.1790771484375, 0.0, 989.1789412500875, 0.0, 0.0, 1325.952880859375, 614.3669081220578, 0.0, 0.0, 0.0, 1.0, 0.0 ]
