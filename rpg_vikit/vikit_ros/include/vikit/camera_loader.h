@@ -17,6 +17,7 @@
 #include <vikit/omni_camera.h>
 #include <vikit/equidistant_camera.h>
 #include <vikit/polynomial_camera.h>
+#include <vikit/mei_camera.h>
 #include <vikit/params_helper.h>
 
 namespace vk {
@@ -93,6 +94,22 @@ inline bool loadFromRosNs(const rclcpp::Node::SharedPtr & nh, const std::string&
         getParam<double>(nh, ns_+"cx"),
         getParam<double>(nh, ns_+"cy"),
         getParam<double>(nh, ns_+"d0"));
+  }
+  else if(cam_model == "MEI")
+  {
+    cam = new vk::MEICamera(
+        getParam<int>(nh, ns_+"width"),
+        getParam<int>(nh, ns_+"height"),
+        getParam<double>(nh, ns_+"scale", 1.0),
+        getParam<double>(nh, ns_+"fx"),
+        getParam<double>(nh, ns_+"fy"),
+        getParam<double>(nh, ns_+"cx"),
+        getParam<double>(nh, ns_+"cy"),
+        getParam<double>(nh, ns_+"xi"),
+        getParam<double>(nh, ns_+"k1", 0.0),
+        getParam<double>(nh, ns_+"k2", 0.0),
+        getParam<double>(nh, ns_+"p1", 0.0),
+        getParam<double>(nh, ns_+"p2", 0.0));
   }
   else
   {

@@ -102,6 +102,19 @@ void PubHandler::OnLivoxLidarPointCloudCallback(uint32_t handle, const uint8_t d
     return;
   }
 
+  // 打印UDP包头的原始时间戳（只打印点云数据包，跳过IMU数据包）
+  static int print_count = 0;
+  if (data->data_type != kLivoxLidarImuData) {
+    LdsStamp raw_timestamp;
+    memcpy(raw_timestamp.stamp_bytes, data->timestamp, sizeof(data->timestamp));
+    if (++print_count % 1000 == 0) {  // 每1000个包打印一次，避免输出过多
+      std::cout << "[UDP原始时间戳] handle=" << handle 
+                << ", timestamp_type=" << static_cast<int>(data->time_type)
+                << ", raw_timestamp=" << raw_timestamp.stamp 
+                << " (0x" << std::hex << raw_timestamp.stamp << std::dec << ")" << std::endl;
+    }
+  }
+
   if (data->time_type != kTimestampTypeNoSync) {
     is_timestamp_sync_.store(true);
   } else {
