@@ -16,7 +16,7 @@ private:
   const double xi_;
   bool distortion_;
   double k1_, k2_, p1_, p2_;
-
+  double w_;
 public:
   // 虽然现在没有 Eigen 成员，但保留此宏以防万一未来添加固定尺寸成员
   EIGEN_MAKE_ALIGNED_OPERATOR_NEW

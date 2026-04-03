@@ -12,10 +12,13 @@ MEICamera::MEICamera(double width, double height, double scale,
           xi_(xi), k1_(k1), k2_(k2), p1_(p1), p2_(p2),
           distortion_(std::abs(k1) > 1e-9 || std::abs(k2) > 1e-9 || std::abs(p1) > 1e-9 || std::abs(p2) > 1e-9)
 {
+  w_ = (xi_ <= 1.0) ? xi_ : (1.0 / xi_);
   printf("MEICamera Initialized (Scalar Mode): Res=%dx%d, fx=%.2f, xi=%.4f\n", (int)width_, (int)height_, fx_, xi_);
 }
 
-MEICamera::~MEICamera() {}
+MEICamera::~MEICamera() {
+
+}
 
 Eigen::Vector3d MEICamera::cam2world(const double& u, const double& v) const {
   // 1. 转换到归一化平面 (初值)
@@ -49,11 +52,15 @@ Eigen::Vector2d MEICamera::world2cam(const Eigen::Vector3d& xyz) const {
   double x = xyz[0], y = xyz[1], z = xyz[2];
   double d = std::sqrt(x*x + y*y + z*z); 
   
-  double common_div = z + xi_ * d;
-
-  if (common_div <= 1e-6 || (xi_ * z + d <= 0)) {
+  if (z <= -w_ * d + 1e-6) {
     return Eigen::Vector2d(-1, -1);
   }
+
+  double common_div = z + xi_ * d;
+
+  // if (common_div <= 1e-6 || (xi_ * z + d <= 0)) {
+  //   return Eigen::Vector2d(-1, -1);
+  // }
 
   // 归一化平面坐标
   double mx = x / common_div;
@@ -95,7 +102,10 @@ Eigen::Matrix<double, 2, 3> MEICamera::errorJac(const Eigen::Vector3d& p) const 
   double d = std::sqrt(d2);
   double r_xi = z + xi_ * d;
 
-  if (r_xi <= 1e-6 || (xi_ * z + d <= 0)) {
+  // if (r_xi <= 1e-6 || (xi_ * z + d <= 0)) {
+  //   return Eigen::Matrix<double, 2, 3>::Zero();
+  // }
+  if (z <= -w_ * d + 1e-6) {
     return Eigen::Matrix<double, 2, 3>::Zero();
   }
 
